@@ -1,0 +1,542 @@
+[
+ {
+  "mode": 0,
+  "setting": 0,
+  "buffer": [
+   1366,
+   768
+  ],
+  "samples": 1201,
+  "good": 1201,
+  "lights": 25,
+  "p50": 16.69999999999891,
+  "p95": 16.700000000000728,
+  "triangles": 875336,
+  "loss": false
+ },
+ {
+  "mode": 0,
+  "setting": 1,
+  "buffer": [
+   1366,
+   768
+  ],
+  "samples": 1201,
+  "good": 1201,
+  "lights": 25,
+  "p50": 16.69999999999709,
+  "p95": 16.799999999995634,
+  "triangles": 860464,
+  "loss": false
+ },
+ {
+  "mode": 0,
+  "setting": 2,
+  "buffer": [
+   1366,
+   768
+  ],
+  "samples": 1201,
+  "good": 1201,
+  "lights": 25,
+  "p50": 16.69999999999709,
+  "p95": 16.799999999995634,
+  "triangles": 873500,
+  "loss": false
+ },
+ {
+  "mode": 1,
+  "setting": 0,
+  "buffer": [
+   1366,
+   768
+  ],
+  "samples": 1201,
+  "good": 1201,
+  "lights": 25,
+  "p50": 16.69999999999709,
+  "p95": 16.79999999998836,
+  "triangles": 873488,
+  "loss": false
+ },
+ {
+  "mode": 1,
+  "setting": 1,
+  "buffer": [
+   1366,
+   768
+  ],
+  "samples": 1201,
+  "good": 1201,
+  "lights": 25,
+  "p50": 16.69999999999709,
+  "p95": 16.70000000001164,
+  "triangles": 856908,
+  "loss": false
+ },
+ {
+  "mode": 1,
+  "setting": 2,
+  "buffer": [
+   1366,
+   768
+  ],
+  "samples": 1201,
+  "good": 1201,
+  "lights": 25,
+  "p50": 16.69999999999709,
+  "p95": 16.70000000001164,
+  "triangles": 856912,
+  "loss": false
+ },
+ {
+  "mode": 2,
+  "setting": 0,
+  "buffer": [
+   1366,
+   768
+  ],
+  "samples": 1202,
+  "good": 1202,
+  "lights": 25,
+  "p50": 16.699999999982538,
+  "p95": 16.70000000001164,
+  "triangles": 860454,
+  "loss": false
+ },
+ {
+  "mode": 2,
+  "setting": 1,
+  "buffer": [
+   1366,
+   768
+  ],
+  "samples": 1201,
+  "good": 1201,
+  "lights": 25,
+  "p50": 16.699999999982538,
+  "p95": 16.70000000001164,
+  "triangles": 891922,
+  "loss": false
+ },
+ {
+  "mode": 2,
+  "setting": 2,
+  "buffer": [
+   1366,
+   768
+  ],
+  "samples": 1201,
+  "good": 1201,
+  "lights": 25,
+  "p50": 16.699999999982538,
+  "p95": 16.70000000001164,
+  "triangles": 880692,
+  "loss": false
+ },
+ {
+  "mode": 0,
+  "setting": 0,
+  "buffer": [
+   1920,
+   1080
+  ],
+  "samples": 1201,
+  "good": 1201,
+  "lights": 25,
+  "p50": 16.699999999982538,
+  "p95": 16.70000000001164,
+  "triangles": 873496,
+  "loss": false
+ },
+ {
+  "mode": 0,
+  "setting": 1,
+  "buffer": [
+   1920,
+   1080
+  ],
+  "samples": 1201,
+  "good": 1201,
+  "lights": 25,
+  "p50": 16.699999999982538,
+  "p95": 16.79999999998836,
+  "triangles": 856924,
+  "loss": false
+ },
+ {
+  "mode": 0,
+  "setting": 2,
+  "buffer": [
+   1920,
+   1080
+  ],
+  "samples": 1201,
+  "good": 1201,
+  "lights": 25,
+  "p50": 16.699999999982538,
+  "p95": 16.70000000001164,
+  "triangles": 856136,
+  "loss": false
+ },
+ {
+  "mode": 1,
+  "setting": 0,
+  "buffer": [
+   1920,
+   1080
+  ],
+  "samples": 1201,
+  "good": 1201,
+  "lights": 25,
+  "p50": 16.70000000001164,
+  "p95": 16.70000000001164,
+  "triangles": 859668,
+  "loss": false
+ },
+ {
+  "mode": 1,
+  "setting": 1,
+  "buffer": [
+   1920,
+   1080
+  ],
+  "samples": 1201,
+  "good": 1201,
+  "lights": 25,
+  "p50": 16.699999999953434,
+  "p95": 16.79999999998836,
+  "triangles": 891904,
+  "loss": false
+ },
+ {
+  "mode": 1,
+  "setting": 2,
+  "buffer": [
+   1920,
+   1080
+  ],
+  "samples": 1201,
+  "good": 1201,
+  "lights": 25,
+  "p50": 16.70000000001164,
+  "p95": 16.79999999998836,
+  "triangles": 891908,
+  "loss": false
+ },
+ {
+  "mode": 2,
+  "setting": 0,
+  "buffer": [
+   1920,
+   1080
+  ],
+  "samples": 1201,
+  "good": 1201,
+  "lights": 25,
+  "p50": 16.70000000001164,
+  "p95": 16.70000000001164,
+  "triangles": 880640,
+  "loss": false
+ },
+ {
+  "mode": 2,
+  "setting": 1,
+  "buffer": [
+   1920,
+   1080
+  ],
+  "samples": 1201,
+  "good": 1201,
+  "lights": 25,
+  "p50": 16.70000000001164,
+  "p95": 16.70000000001164,
+  "triangles": 864064,
+  "loss": false
+ },
+ {
+  "mode": 2,
+  "setting": 2,
+  "buffer": [
+   1920,
+   1080
+  ],
+  "samples": 1201,
+  "good": 1201,
+  "lights": 25,
+  "p50": 16.699999999953434,
+  "p95": 16.79999999998836,
+  "triangles": 849188,
+  "loss": false
+ },
+ {
+  "mode": 0,
+  "setting": 0,
+  "buffer": [
+   2560,
+   1440
+  ],
+  "samples": 1201,
+  "good": 1201,
+  "lights": 25,
+  "p50": 16.70000000001164,
+  "p95": 16.79999999998836,
+  "triangles": 856920,
+  "loss": false
+ },
+ {
+  "mode": 0,
+  "setting": 1,
+  "buffer": [
+   2560,
+   1440
+  ],
+  "samples": 1201,
+  "good": 1201,
+  "lights": 25,
+  "p50": 16.70000000001164,
+  "p95": 16.70000000001164,
+  "triangles": 891916,
+  "loss": false
+ },
+ {
+  "mode": 0,
+  "setting": 2,
+  "buffer": [
+   2560,
+   1440
+  ],
+  "samples": 1201,
+  "good": 1201,
+  "lights": 25,
+  "p50": 16.70000000001164,
+  "p95": 16.70000000001164,
+  "triangles": 891920,
+  "loss": false
+ },
+ {
+  "mode": 1,
+  "setting": 0,
+  "buffer": [
+   2560,
+   1440
+  ],
+  "samples": 1201,
+  "good": 1201,
+  "lights": 25,
+  "p50": 16.70000000001164,
+  "p95": 16.79999999998836,
+  "triangles": 891124,
+  "loss": false
+ },
+ {
+  "mode": 1,
+  "setting": 1,
+  "buffer": [
+   2560,
+   1440
+  ],
+  "samples": 1201,
+  "good": 1201,
+  "lights": 25,
+  "p50": 16.70000000001164,
+  "p95": 16.70000000001164,
+  "triangles": 842032,
+  "loss": false
+ },
+ {
+  "mode": 1,
+  "setting": 2,
+  "buffer": [
+   2560,
+   1440
+  ],
+  "samples": 1201,
+  "good": 1201,
+  "lights": 25,
+  "p50": 16.699999999953434,
+  "p95": 16.70000000006985,
+  "triangles": 856132,
+  "loss": false
+ },
+ {
+  "mode": 2,
+  "setting": 0,
+  "buffer": [
+   2560,
+   1440
+  ],
+  "samples": 1201,
+  "good": 1201,
+  "lights": 25,
+  "p50": 16.699999999953434,
+  "p95": 16.79999999993015,
+  "triangles": 864068,
+  "loss": false
+ },
+ {
+  "mode": 2,
+  "setting": 1,
+  "buffer": [
+   2560,
+   1440
+  ],
+  "samples": 1201,
+  "good": 1201,
+  "lights": 25,
+  "p50": 16.699999999953434,
+  "p95": 16.79999999993015,
+  "triangles": 880646,
+  "loss": false
+ },
+ {
+  "mode": 2,
+  "setting": 2,
+  "buffer": [
+   2560,
+   1440
+  ],
+  "samples": 1201,
+  "good": 1201,
+  "lights": 25,
+  "p50": 16.699999999953434,
+  "p95": 16.70000000006985,
+  "triangles": 899068,
+  "loss": false
+ },
+ {
+  "mode": 0,
+  "setting": 0,
+  "buffer": [
+   3840,
+   2160
+  ],
+  "samples": 1201,
+  "good": 1201,
+  "lights": 25,
+  "p50": 16.699999999953434,
+  "p95": 16.79999999993015,
+  "triangles": 891912,
+  "loss": false
+ },
+ {
+  "mode": 0,
+  "setting": 1,
+  "buffer": [
+   3840,
+   2160
+  ],
+  "samples": 1201,
+  "good": 1201,
+  "lights": 25,
+  "p50": 16.699999999953434,
+  "p95": 16.70000000006985,
+  "triangles": 842040,
+  "loss": false
+ },
+ {
+  "mode": 0,
+  "setting": 2,
+  "buffer": [
+   3840,
+   2160
+  ],
+  "samples": 1201,
+  "good": 1201,
+  "lights": 25,
+  "p50": 16.699999999953434,
+  "p95": 16.70000000006985,
+  "triangles": 856920,
+  "loss": false
+ },
+ {
+  "mode": 1,
+  "setting": 0,
+  "buffer": [
+   3840,
+   2160
+  ],
+  "samples": 1201,
+  "good": 1201,
+  "lights": 25,
+  "p50": 16.699999999953434,
+  "p95": 16.70000000006985,
+  "triangles": 872708,
+  "loss": false
+ },
+ {
+  "mode": 1,
+  "setting": 1,
+  "buffer": [
+   3840,
+   2160
+  ],
+  "samples": 1201,
+  "good": 1201,
+  "lights": 25,
+  "p50": 16.699999999953434,
+  "p95": 16.70000000006985,
+  "triangles": 873492,
+  "loss": false
+ },
+ {
+  "mode": 1,
+  "setting": 2,
+  "buffer": [
+   3840,
+   2160
+  ],
+  "samples": 1201,
+  "good": 1201,
+  "lights": 25,
+  "p50": 16.699999999953434,
+  "p95": 16.70000000006985,
+  "triangles": 877024,
+  "loss": false
+ },
+ {
+  "mode": 2,
+  "setting": 0,
+  "buffer": [
+   3840,
+   2160
+  ],
+  "samples": 1201,
+  "good": 1201,
+  "lights": 25,
+  "p50": 16.699999999953434,
+  "p95": 16.79999999993015,
+  "triangles": 884184,
+  "loss": false
+ },
+ {
+  "mode": 2,
+  "setting": 1,
+  "buffer": [
+   3840,
+   2160
+  ],
+  "samples": 1201,
+  "good": 1201,
+  "lights": 25,
+  "p50": 16.699999999953434,
+  "p95": 16.70000000006985,
+  "triangles": 860462,
+  "loss": false
+ },
+ {
+  "mode": 2,
+  "setting": 2,
+  "buffer": [
+   3840,
+   2160
+  ],
+  "samples": 1201,
+  "good": 1201,
+  "lights": 25,
+  "p50": 16.699999999953434,
+  "p95": 16.70000000006985,
+  "triangles": 864068,
+  "loss": false
+ }
+]

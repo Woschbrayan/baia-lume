@@ -1,0 +1,4 @@
+node_modules/
+.DS_Store
+# Old working copies kept only on the Mac; git history replaces them
+backup-*/

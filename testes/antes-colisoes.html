@@ -1,0 +1,163 @@
+<!doctype html><meta charset=utf-8><title>Entre Pinheiros • Santa Cândida</title>
+<style>
+body.focus section,body.focus aside,body.focus footer,body.focus #tip,body.focus #c{display:none}body{margin:0;background:#193830;color:#fff8de;font:16px system-ui;overflow:hidden}canvas{display:block}section,footer,aside{position:absolute;background:#11282bee;border-radius:14px;padding:16px 21px;box-shadow:0 6px 20px #14222138}section{top:22px;left:22px;border-left:5px solid #ffce59}b{color:#ffce59;font-size:12px;letter-spacing:2px}h2{margin:3px 0 6px}aside{top:22px;right:22px;text-align:right}footer{bottom:20px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:14px}strong{color:#ffce59}#tip{position:absolute;bottom:90px;left:50%;transform:translateX(-50%);background:#ffce59;color:#10262a;padding:10px 18px;border-radius:30px;font-weight:800}#tip:empty{display:none}dialog{background:#11282b;color:white;border:none;border-radius:16px;max-width:460px}a{color:#ffce59}dialog::backdrop{background:#1239}
+@media(max-width:960px){footer{font-size:11px;padding:12px}section,aside{padding:12px;font-size:13px}h2{font-size:17px}}@media(max-width:690px){footer{white-space:normal;width:86%;bottom:8px;text-align:center}aside{top:auto;bottom:82px;right:10px}aside h2,aside b{display:none}section{top:8px;left:8px}#tip{font-size:11px;bottom:133px}}
+</style>
+<div id=loading style="position:fixed;inset:0;display:grid;place-items:center;background:#11282b;z-index:10"><div><b>ENTRE PINHEIROS</b><h2>Santa Cândida</h2>Preparando o bairro…</div></div><canvas id=view></canvas><canvas style="position:absolute;top:0;pointer-events:none" id=c></canvas><section><b>ENTRE PINHEIROS 3D　 /　 01</b><h2>Memória de bairro</h2><div id=job></div></section><aside><b>CURITIBA　•　PR</b><h2>Santa Cândida</h2><div id=statusLine></div></aside>
+<div id=tip></div><footer><strong>WASD / ↑←↓→</strong> mover　 <strong>Mouse</strong> arraste　 <strong>E</strong> entrar / sair　 <strong>Espaço</strong> frear　 <strong>M</strong> mapa　 <strong>R</strong> reiniciar　 <strong>Shift</strong> correr　 <strong>F</strong> acenar　 <strong>V</strong> som　 <strong>?</strong> ajuda</footer>
+<dialog id=study style="padding:0;max-width:96vw;width:94vw;height:90vh" onclose="this.querySelector('iframe').src='about:blank'"><iframe title="Estudo visual" style="border:none;width:100%;height:99%"></iframe><button style="position:absolute;right:12px;top:12px" onclick="study.close()">Voltar à partida</button></dialog><dialog id=info><h2>Entre Pinheiros</h2><p><strong>C</strong> muda a câmera. <strong>H</strong> oculta ou restaura a interface. Arraste para girar e use a rolagem para ajustar a distância. <strong>F</strong> para acenar e <strong>V</strong> para ativar o som.</p>Lia leva fotos antigas do terminal para a exposição na paróquia. Missão e personagens fictícios. Corpos e animações da biblioteca Microsoft Rocketbox, MIT. Materiais do Poly Haven, CC0.<p>Eixos e limite © <a href="https://geocuritiba.ippuc.org.br/server/rest/services/GeoCuritiba/Publico_GeoCuritiba_MapaCadastral/MapServer" target=_blank>IPPUC / GeoCuritiba</a>, camadas 2, 11 e 15. Terminal URBS. Escala uniforme de 8 unidades por metro. Larguras, acessos e construções ilustrativos. Sem finalidade de navegação.</p>Referências de endereço da <a target=_blank href="https://www.urbs.curitiba.pr.gov.br/portal/equipamentos/terminais-de-onibus/">URBS</a> e da <a target=_blank href="https://arquidiocesedecuritiba.org.br/paroquia/paroquia-santa-candida/">Arquidiocese de Curitiba</a>.<p><button onclick="study.showModal();study.querySelector('iframe').src='Estudo/index.html'">Estudo de pele e rua</button></p><p>Esc para voltar</p></dialog>
+<script src="three.js"></script><script src="bairro.js"></script><script>
+let fleet,locked=false;let g=c.getContext('2d'),K={},p,v,drive,stage,map,walk,blocks=[],trees=[],buildings=[]
+const {sin,cos,hypot,abs,PI}=Math,dist=(a,b)=>hypot(a.x-b.x,a.y-b.y)
+function reset(){p={vx:0,vy:0,x:-45,y:-180,a:-PI/2};v={x:-45,y:-320,a:PI,s:0};fleet=[v,{x:34,y:-320,a:PI,s:0},{x:105,y:-320,a:PI,s:0}];drive=map=false;stage=walk=0}
+reset()
+const targets=[{x:65,y:-178},{x:1320,y:-2215}]
+
+function path(points){let q=new Path2D;for(let [x,y] of points)q.lineTo(x,y);return q}
+let bounds=path(border)
+bounds.closePath()
+let ways=roads.map(([n,l])=>[n,l,path(l)])
+lots.forEach(([x,y],i)=>{
+if(i%5===0)trees.push([x,y],[x+35,y+50],[x-40,y+20])
+else{blocks.push([x-57,y-54,114,109]);buildings.push([x-57,y-54,i])}
+})
+blocks.push([-133,-142,270,196],[1233,-2150,174,230])
+// Índice espacial em unidades do mapa.
+const blockGrid=new Map()
+function indexRect(r){
+ let [x,y,w,h]=r
+ for(let i=Math.floor(x/400);i<=Math.floor((x+w)/400);i++)
+ for(let j=Math.floor(y/400);j<=Math.floor((y+h)/400);j++){
+  let k=i*10000+j;if(!blockGrid.has(k))blockGrid.set(k,[])
+  blockGrid.get(k).push(r)
+ }
+}
+blocks.forEach(indexRect)
+const permanentCount=blocks.length
+function blocked(x,y,r){
+ function inside([a,b,w,h]){return x>a-r&&x<a+w+r&&y>b-r&&y<b+h+r}
+ for(let i=Math.floor((x-r)/400);i<=Math.floor((x+r)/400);i++)
+ for(let j=Math.floor((y-r)/400);j<=Math.floor((y+r)/400);j++)
+ if(blockGrid.get(i*10000+j)?.some(inside))return true
+ for(let i=permanentCount;i<blocks.length;i++)if(inside(blocks[i]))return true
+ return false
+}
+let hit=document.createElement('canvas').getContext('2d')
+function free(x,y,r){hit.lineWidth=1200;return (hit.isPointInPath(bounds,x,y)||hit.isPointInStroke(bounds,x,y))&&!blocked(x,y,r)}
+onkeydown=e=>{
+let k=e.key.toLowerCase()
+if(info.open||e.repeat||e.ctrlKey||e.metaKey||e.altKey)return
+K[k]=1
+if(k==='?'){K={};info.showModal()}
+if(k==='h'){document.body.classList.toggle('focus');return}
+if(k==='c'&&!action){cameraMode=(cameraMode+1)%3;orbitYaw=0;zoom=1;feedback(['Câmera de acompanhamento','Câmera próxima','Câmera ampla'][cameraMode])}
+if(k==='r'){reset();yaw=0;action=null;until=0;orbitYaw=0;cameraMode=0;zoom=1;pitchView=0}
+if(k==='f')greet();if(k==='m'){map=!map;document.body.classList.remove('focus')}if(k==='v')audioCity.toggle()
+if(k==='e'&&!map){
+if(locked)return;locked=true;startDoor()
+}}
+onkeyup=e=>{if(e.key.toLowerCase()==='e')locked=false;delete K[e.key.toLowerCase()]}
+onblur=()=>{K={};locked=false}
+function tick(dt,keys={...padKeys,...K}){let input=keys;if(action){advanceDoor(dt);return}
+let X=(input.d||input.arrowright||0)-(input.a||input.arrowleft||0),Y=(input.s||input.arrowdown||0)-(input.w||input.arrowup||0),o=drive?v:p,r=drive?24:10
+if(drive){
+v.s+=-Y*dt*220
+v.s=Math.sign(v.s)*Math.max(0,abs(v.s)-dt*(input[' ']?650:Y?18:110))
+v.s=Math.min(345,Math.max(-135,v.s))
+v.a+=X*dt*2.65*Math.sign(v.s)*Math.min(1,abs(v.s)/45)
+X=cos(v.a)*v.s;Y=sin(v.a)*v.s
+}else {if(X||Y){let a=Math.atan2(Y,X)+yaw;X=cos(a);Y=sin(a);p.a=a;let s=(input.shift?32:14)/hypot(X,Y);X*=s;Y*=s;}
+ let blend=1-Math.exp(-dt*(X||Y?14:12))
+ p.vx=(p.vx||0)*(1-blend)+X*blend;p.vy=(p.vy||0)*(1-blend)+Y*blend
+ X=p.vx;Y=p.vy
+}
+for(let [key,d] of [['x',X],['y',Y]]){
+o[key]+=d*dt
+if(!free(o.x,o.y,r)||fleet.some(car=>car!==o&&(drive?dist(o,car)<37:abs((o.y-car.y)*cos(car.a)-(o.x-car.x)*sin(car.a))<11&&abs((o.y-car.y)*sin(car.a)+(o.x-car.x)*cos(car.a))<23))){o[key]-=d*dt;if(drive)v.s*=-.14}
+}
+if(!drive)v=fleet.reduce((a,b)=>dist(p,a)<dist(p,b)?a:b);if(!drive&&stage<2&&dist(p,targets[stage])<32)stage++
+}
+function rect(x,y,w,h,f){g.fillStyle=f;g.fillRect(x,y,w,h)}
+function dot(x,y,r,f){g.fillStyle=f;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+function label(x,y,s,f='white',size=13){g.fillStyle=f;g.textAlign='center';g.font='bold '+size+'px system-ui';g.fillText(s,x,y)}
+function sign(x,y,s){let w=s.length*8+22;rect(x-w/2,y-17,w,26,'#163439');label(x,y,s)}
+function city(){
+
+g.fillStyle='#86aa75';g.fill(bounds)
+g.lineCap=g.lineJoin='round'
+let visible=ways.filter(([,l])=>map||l.some(([x,y])=>near(x,y,2200)))
+for(let [w,f] of [[118,'#dccfb6'],[88,'#434f58'],[3,'#ebc270']]){
+g.strokeStyle=f;g.setLineDash(w===3?[22,21]:[])
+for(let [n,l,q] of visible){g.lineWidth=w===3?w:w+(n.startsWith('AVENIDA')?36:0);g.stroke(q)}
+}
+g.setLineDash([])
+if(map){g.strokeStyle='#ffcd58';g.lineWidth=58;g.stroke(bounds);return}
+for(let [x,y,n,l] of [[-340,-319,'AV. MAL. MASCARENHAS DE MORAES',0],[-107,-1040,'AV. PARANÁ',-.88],[1080,-2395,'R. PADRE JOÃO WISLINSKI',.245]]){
+g.save();g.translate(x,y);g.rotate(l);sign(0,0,n);g.restore()}
+for(let [x,y,n] of buildings){if(!near(x,y,180))continue;
+rect(x+11,y+8,119,115,'#19323255');rect(x,y,114,109,'#81574c')
+for(let k=10;k<105;k+=33)rect(x+k,y+91,20,13,'#243e48')
+rect(x-3,y-4,120,95,['#ca6548','#6296a1','#e6aa61','#dae1c6','#bf7056'][n%5])
+rect(x-3,y+44,120,47,'#3c253333')
+for(let k=0;k<115;k+=9)rect(x+k,y,2,89,'#fff2ce33')
+rect(x-3,y+42,120,4,'#ffedbd');rect(x+78,y+8,20,21,'#47535a');dot(x+88,y+16,8,'#a8c6cc')
+}
+for(let [x,y] of trees){if(!near(x,y,100))continue;dot(x+9,y+8,21,'#16332c55');dot(x,y,21,'#205749');for(let i=0;i<7;i++)dot(x+13*cos(i*0.9),y+13*sin(i*.9),9,i<4?'#32735a':'#56975e');dot(x-4,y-5,11,'#87b557')}
+g.save();g.translate(-716,-1206);rect(583,1064,270,196,'#314553')
+for(let y of [1070,1158]){
+rect(588,y,260,34,'#8eb5b6')
+for(let i=0;i<260;i+=13)rect(588+i,y,3,34,'#cee1d7')
+for(let x of [609,682,755]){rect(x,y+42,70,31,'#e54839');rect(x+5,y+47,60,19,'#fa6b50');rect(x+58,y+44,9,26,'#182f38');rect(x+23,y+50,16,12,'#fcdcc0')}
+}
+sign(716,1250,'TERMINAL SANTA CÂNDIDA')
+g.restore();g.save();g.translate(63,-2735);rect(1170,585,174,230,'#ffdfae');rect(1180,635,154,180,'#ae5941');rect(1254,635,80,180,'#883e38')
+for(let x of [1195,1319]){rect(x-20,570,40,65,'#fff2cd');dot(x,587,17,'#448177');label(x,589,'✝','#fff',24)}
+rect(1239,585,36,40,'#523835');dot(1257,592,18,'#523835');sign(1257,657,'PARÓQUIA SANTA CÂNDIDA')
+g.restore()}
+let near;
+let yaw=0,cameraMode=0,orbitYaw=0,pitchView=0,lastDrag=0
+onmousemove=e=>{
+ if(!e.buttons||action||map||info.open)return
+ if(drive){orbitYaw+=e.movementX*.005;lastDrag=performance.now()}
+ else yaw+=e.movementX*.006
+ pitchView=Math.max(-.19,Math.min(.55,pitchView+e.movementY*.0024))
+};let padPressed=false,padKeys={}
+function poll(dt){
+let pad=navigator.getGamepads?.()[0];padKeys={}
+if(!pad)return
+let [a,b,h]=pad.axes
+if(!drive&&abs(h)>.16)yaw+=h*dt*3
+if(abs(a)>.2)padKeys[a>0?'d':'a']=abs(a)
+if(abs(b)>.2)padKeys[b>0?'s':'w']=abs(b)
+if(pad.buttons[7]?.pressed)padKeys.w=1
+if(pad.buttons[6]?.pressed)padKeys.s=1
+if(pad.buttons[0]?.pressed)padKeys[drive?' ':'shift']=1
+let pressed=pad.buttons[3]?.pressed
+if(pressed&&!padPressed){onkeydown({key:'e'});delete K.e;locked=false}
+padPressed=pressed
+}
+let last=0
+function frame(t){
+let dt=Math.min(.05,(t-last)/1000);last=t;if(study.open){requestAnimationFrame(frame);return}
+poll(dt);if(!map&&!info.open)for(let i=0;i<5;i++)tick(dt/5)
+let W=innerWidth,H=innerHeight,o=drive?v:p,T=targets[stage],z=map?Math.min(W,H-140)/36000:drive?.88:1.15
+if(c.width!==W||c.height!==H){c.width=W;c.height=H}
+g.clearRect(0,0,W,H);if(!map){render3(o,T,t,dt)}else{rect(0,0,W,H,"#193830");g.save();g.translate(W/2,H/2);g.scale(z,z);g.translate(map?3600:-o.x,map?9700:-o.y);near=(x,y,m)=>abs(x-o.x)<W/2/z+m&&abs(y-o.y)<H/2/z+m;city()
+if(T){dot(T.x,T.y,32+4*sin(t/230),'#ffce5966');dot(T.x,T.y,map?480:18,'#ffce59');label(T.x,T.y+6,stage?'2':'1','#172c32',19)}
+g.save();g.translate(v.x,v.y);g.rotate(v.a)
+rect(-24,-12,52,30,'#19253588')
+for(let x of [-17,12])rect(x,-15,9,30,'#151f22')
+rect(-24,-13,49,26,'#ec6537');rect(-17,-11,30,22,'#183240');rect(-12,-10,17,20,'#ff9650')
+for(let y of [-11,6]){rect(22,y,4,5,'#fff6b2');rect(-25,y,4,5,'#991e24')}
+g.restore()
+if(!drive){g.save();g.translate(p.x,p.y);g.rotate(p.a);dot(3,4,11,'#17292066');for(let d of [-1,1])dot(d*sin(walk)*5,d*6,5,'#102a37');rect(-7,-10,14,20,'#42e3d0');dot(2,0,7,'#623828');dot(-2,0,6,'#30202b');dot(-8,0,5,'#ffbd46');g.restore()}
+if(map){navigation.draw(o,T,W,H,true);dot(o.x,o.y,340,'cyan');label(0,1250,'Terminal','white',780);label(1300,-3200,'Paróquia','white',780)}
+g.restore()
+}if(!map)navigation.draw(o,T,W,H,false);if(T&&!map&&dist(o,T)>32){
+let aim=stage&&!drive&&dist(p,v)>45&&o.y>-470?v:stage?navigation.read(o,T).aim:T
+let a=Math.atan2(aim.y-o.y,aim.x-o.x);g.save();g.translate(W/2,Math.min(145,H*.23));g.rotate(a-camAngle-PI/2);label(0,7,'➤','#ffce59',26);g.restore()}
+job.textContent=stage===1&&!drive&&o.y>-470?'Volte ao carro • E para entrar':['Pegue as fotos no terminal','Entregue a pé na paróquia','✓ Exposição aberta! Explore o bairro.'][stage]+(T?' · '+Math.round(dist(o,T)/8)+' m':'')
+statusLine.textContent=map?'N ↑  •  IPPUC / GeoCuritiba':drive?Math.round(abs(v.s)*.45)+' km/h':'Lia　•　A pé'
+tip.textContent=performance.now()<until?notice:action?(action.side===1?'Via passageiro':'Porta do motorista'):map?'M   Voltar':drive?(abs(v.s)<3?'E   Sair do carro':''):dist(p,v)<45?'E   Entrar no carro':''
+requestAnimationFrame(frame)}
+</script><script src="modelos.js"></script><script src="portas.js"></script><script src="Estudo/materiais.js"></script><script src="cidade.js"></script><script src="rua.js"></script><script src="lia.js"></script><script src="m006.js"></script><script src="f005.js"></script><script src="pedestre.js"></script><script src="ambiente.js"></script><script src="navegacao.js"></script><script src="gestos.js"></script><script src="interacao.js"></script><script src="rig.js"></script>
